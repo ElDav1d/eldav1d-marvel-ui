@@ -4,6 +4,8 @@ This is an UI library effort consisting in the abstraction of presentational log
 
 It mimics the look and feel of the [Marvel Characters](https://www.marvel.com/characters) page.
 
+The component Storybook is published at [eldav1d.github.io/eldav1d-marvel-ui](https://eldav1d.github.io/eldav1d-marvel-ui/).
+
 The approach relies on [vite's library mode](https://vitejs.dev/guide/build.html#library-mode) and is heavily inspired by [this article](https://dev.to/receter/how-to-create-a-react-component-library-using-vites-library-mode-4lma) and this [hybrid implementation](https://github.com/waldronmatt/groundwork/tree/main/packages/ui#readme)
 
 ## Stack is React + TypeScript + Vite + Vitest + React Testing Library + Storybook + TailwindCSS
