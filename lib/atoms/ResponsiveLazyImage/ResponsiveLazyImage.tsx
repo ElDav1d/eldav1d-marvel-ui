@@ -42,6 +42,12 @@ export interface IResponsiveLazyImageProps {
    */
   isAvailable: boolean;
   /**
+   * @property {number}
+   * Image height
+   * Guarantees parent container height for lazy loading
+   */
+  height?: number;
+  /**
    * @property {string}
    * Image srcSet
    */
@@ -77,6 +83,7 @@ const ResponsiveLazyImage = ({
   fallback,
   lazyFallback,
   isAvailable,
+  height,
   srcSet,
   sizes,
   classNameContainer,
@@ -104,7 +111,7 @@ const ResponsiveLazyImage = ({
   return (
     <picture className={getParentSelectors(classNameContainer)}>
       <LazyLoadImage
-        wrapperClassName='w-full h-inherit'
+        wrapperClassName='bg-stone-500 w-full h-inherit'
         className={`w-full ${getParentSelectors(classNameContent)}`}
         srcSet={srcSet ? srcSet : undefined}
         sizes={getSizes()}
@@ -115,6 +122,7 @@ const ResponsiveLazyImage = ({
         placeholderSrc={lazyFallback ? lazyFallback : imagePath}
         threshold={LAZYLOAD_THRESHOLD}
         effect='blur'
+        height={height}
       />
     </picture>
   );
