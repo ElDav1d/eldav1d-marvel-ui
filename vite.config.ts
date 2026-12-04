@@ -43,7 +43,6 @@ export default defineConfig({
           files.map(async (file) => {
             // Generate the new files with the new .c.ts/.c.ts.map naming
             const newFilePath = file.replace(/\.d\.ts(\.map)?$/, '.c.ts$1');
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
             await fs.move(file, newFilePath, { overwrite: true });
           }),
         );

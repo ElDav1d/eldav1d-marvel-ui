@@ -53,7 +53,7 @@
     "dev": "vite",
     "build:rename-css": "mv ./dist/style.css ./dist/lib.css",
     "clean:pre-build": "rimraf dist tsconfig.build.tsbuildinfo",
-    "clean:after-build": "find ./dist -type d \\( -name '__stories__' -o -name '__tests__' \\) -exec rm -r {} \\; && rimraf ./dist/style.css",
+    "clean:after-build": "find ./dist -type d \\( -name '__stories__' -o -name '__tests__' \\) -prune -exec rm -r {} \\; && rimraf ./dist/style.css",
     "build": "npm run clean:pre-build && tsc --p ./tsconfig-build.json && vite build && npm run build:rename-css && npm run clean:after-build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
