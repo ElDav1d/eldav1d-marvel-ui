@@ -18,5 +18,6 @@ type Story = StoryObj<typeof TextInput>;
 export const Default: Story = {
   args: {
     className: '',
+    'aria-label': 'Text input',
   },
 };

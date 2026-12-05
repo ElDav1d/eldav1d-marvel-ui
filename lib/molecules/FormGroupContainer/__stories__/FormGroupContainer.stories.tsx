@@ -32,7 +32,7 @@ export const WithTextInput: Story = {
   args: {
     title: 'Form Group Container Title',
     classNameFieldset: 'text-white',
-    children: <InputText className='' />,
+    children: <InputText className='' aria-label='Text input' />,
   },
 };
 
