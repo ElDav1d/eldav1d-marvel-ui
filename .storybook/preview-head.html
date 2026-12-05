@@ -1,0 +1,12 @@
+<style>
+  /*
+    The backgrounds addon fades the canvas background in over 0.3s.
+    axe can run during that fade and report white text on a near-white
+    background, a contrast violation that does not exist.
+    Applying the background at once keeps the accessibility panel accurate.
+  */
+  .sb-show-main,
+  .docs-story {
+    transition: none !important;
+  }
+</style>
