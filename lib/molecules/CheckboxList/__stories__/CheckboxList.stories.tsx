@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
 import CheckboxList from '../CheckboxList';
-import { CheckboxGroup } from 'lib/molecules/CheckboxGroup';
+import { CheckboxGroup } from '../../CheckboxGroup';
 import { useState } from 'react';
 
 const meta: Meta<typeof CheckboxList> = {
