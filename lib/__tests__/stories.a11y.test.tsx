@@ -1,11 +1,14 @@
 import { render } from '@testing-library/react';
-import { composeStories } from '@storybook/react';
-import type { Meta, StoryFn } from '@storybook/react';
-import { configureAxe } from 'vitest-axe';
-import * as matchers from 'vitest-axe/matchers';
+import { composeStories, type Meta, type StoryFn } from '@storybook/react';
+import { configureAxe, type AxeMatchers } from 'vitest-axe';
 import { expect, describe, it } from 'vitest';
 
-expect.extend(matchers);
+// The matcher itself is registered in setupTest.ts. vitest-axe only types it
+// for the legacy `Vi` namespace, so it is declared here for vitest's types.
+declare module 'vitest' {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars
+  interface Assertion<T = any> extends AxeMatchers {}
+}
 
 // jsdom has no layout engine and no real styles, so axe cannot compute
 // colors there. `color-contrast` is disabled globally for that reason;
