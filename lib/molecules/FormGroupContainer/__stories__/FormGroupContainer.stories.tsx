@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
 import { InputSelect } from '@/atoms/InputSelect';
-import { CheckboxGroup } from 'lib/molecules/CheckboxGroup';
-import { CheckboxList } from 'lib/molecules/CheckboxList';
+import { CheckboxGroup } from '../../CheckboxGroup';
+import { CheckboxList } from '../../CheckboxList';
 import { useState } from 'react';
 import FormGroupContainer from '../FormGroupContainer';
 import { InputText } from '@/atoms/InputText';
@@ -32,7 +32,7 @@ export const WithTextInput: Story = {
   args: {
     title: 'Form Group Container Title',
     classNameFieldset: 'text-white',
-    children: <InputText className='' />,
+    children: <InputText className='' aria-label='Text input' />,
   },
 };
 

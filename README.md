@@ -65,6 +65,10 @@ Builds the app for production to the `dist` folder. It takes this sequence:
 
 - **clean irrelevant files:** removes tests and stories for optimal bundle size
 
+## Accessibility
+
+Every story is rendered in a test (`lib/__tests__/stories.a11y.test.tsx`) and checked with axe, and the Storybook includes the accessibility panel from `@storybook/addon-a11y`. These are automated checks only. They do not cover keyboard navigation or screen reader behavior, and color contrast is not checked in the tests because jsdom cannot compute it (the Storybook panel does check it in the browser). Passing them does not mean the components conform to WCAG.
+
 # ElDav1d Marvel UI: USAGE
 
 ## Install package
